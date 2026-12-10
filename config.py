@@ -1,5 +1,5 @@
 """Settings for the AI tips channel."""
-CHANNEL = "AI Study Tips"                        # <- shown on the videos; change to your channel name
+CHANNEL = "Ask AI Better"                          # shown on the videos
 VOICE = "en-US-AndrewMultilingualNeural"         # free Microsoft Edge neural voice
 RATE = "+12%"
 MUSIC_DIR = "music"                              # put YouTube Audio Library tracks here
