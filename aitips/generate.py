@@ -33,13 +33,16 @@ Rules:
 - "title": catchy and true, max 60 characters.
 - "hook": big text on the first frame, max 38 characters. It must create curiosity (e.g. "Stop asking AI to
   summarise"). No fake claims, no "secret", no "hack your exam".
+- "hook" and "hook_say" talk to "you" about a mistake you make or a result you want, in words a friend would say.
+  Good: "You're using AI quizzes wrong". Weak: "Stop asking AI for entire quizzes".
 - "hook_say": first spoken line, max 14 words, starts with the problem or the surprise.
 
 Reply with only a JSON object with the keys: title, hook, hook_say, basic_prompt, better_prompt, notes_label,
 notes_text, description (1-2 sentences), tags (6-10 strings)."""
 
 NARRATE = """You write the voice-over for a YouTube Short about using AI to study. Sound like a best friend: warm,
-casual, simple English, short sentences. Explain so a beginner understands WHY it works.
+casual, simple English, short sentences (under 12 words each). No study jargon: say "you have to remember it",
+not "active recall". Explain so a beginner understands WHY it works.
 
 Tip: {topic}
 Spoken hook (already written): {hook_say}
@@ -86,6 +89,7 @@ def ask(prompt, as_json=False):
                         return text
                 except Exception as e:
                     last = e
+                    print(f"{model}: {type(e).__name__} {getattr(e, 'code', '')}", flush=True)   # never the key
         time.sleep(30 * (rnd + 1))
     raise last or RuntimeError("Gemini returned no text")
 

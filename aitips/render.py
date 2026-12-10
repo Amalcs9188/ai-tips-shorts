@@ -48,7 +48,7 @@ def mixc(a, b, t):
 def clean(md):
     """Chat answer -> plain text: same words, without markdown marks."""
     out = []
-    for ln in md.replace("\r", "").split("\n"):
+    for ln in re.sub(r"<br\s*/?>", "\n", md.replace("\r", "")).split("\n"):
         ln = re.sub(r"^\s*#{1,6}\s*", "", ln)
         ln = re.sub(r"^\s*[-*+]\s+", "• ", ln)
         ln = re.sub(r"\*\*(.+?)\*\*|__(.+?)__", lambda m: m.group(1) or m.group(2), ln)
