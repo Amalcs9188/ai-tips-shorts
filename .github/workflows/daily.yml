@@ -1,0 +1,77 @@
+name: Daily AI tips Short
+
+# Manual runs default to "preview": makes the video, keeps it as a download, uploads nothing.
+on:
+  # Daily upload is OFF until the first preview is approved. To turn it on, remove the # from the next 2 lines.
+  # schedule:
+  #   - cron: "43 2,8,14,20 * * *"     # 4 chances a day, because GitHub starts runs late or skips them
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview = make the video only, schedule = make + upload"
+        default: preview
+        type: choice
+        options: [preview, schedule]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  short:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      MODE: ${{ github.event_name == 'schedule' && 'schedule' || inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main                 # newest progress, even if this run waited in the queue
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install ffmpeg
+        run: choco install ffmpeg -y --no-progress
+      - name: Install Python packages
+        run: pip install edge-tts pillow numpy google-genai google-api-python-client google-auth-oauthlib
+      - name: Restore YouTube login
+        if: env.MODE == 'schedule'
+        shell: pwsh
+        env:
+          YT_TOKEN_B64: ${{ secrets.YT_TOKEN_B64 }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+        run: |
+          if (-not $env:YT_TOKEN_B64) { Write-Error "Secret YT_TOKEN_B64 is not set"; exit 1 }
+          [IO.File]::WriteAllBytes("$PWD\token.pickle", [Convert]::FromBase64String($env:YT_TOKEN_B64))
+          [IO.File]::WriteAllText("$PWD\client_secret.json", $env:YT_CLIENT_SECRET_JSON)
+      - name: Make the video
+        shell: bash
+        env:
+          PYTHONIOENCODING: utf-8
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python main.py "$MODE"
+      - name: Save progress
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in scripts done.json log.txt; do [ -e "$f" ] && git add "$f"; done
+          if ! git diff --cached --quiet; then
+            git commit -m "Save progress"
+            git pull --rebase
+            git push
+          fi
+      - name: Keep the video for 7 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            output/*.mp4
+            output/*.txt
+          if-no-files-found: ignore
+          retention-days: 7

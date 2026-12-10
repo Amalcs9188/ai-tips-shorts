@@ -1,0 +1,9 @@
+# secrets: never commit
+token.pickle
+client_secret*.json
+*.pickle
+.env
+
+# generated
+output/
+__pycache__/
