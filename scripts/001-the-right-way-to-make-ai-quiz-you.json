@@ -1,0 +1,40 @@
+{
+  "id": "001-the-right-way-to-make-ai-quiz-you",
+  "topic": "Make AI quiz you one question at a time instead of giving you the answers",
+  "real_answers": true,
+  "title": "The Right Way to Make AI Quiz You",
+  "hook": "Stop asking AI for entire quizzes",
+  "hook_say": "Asking AI for an entire quiz at once won't actually test your brain.",
+  "basic_prompt": "Give me a practice quiz on my notes.",
+  "better_prompt": "Act as a tutor. Quiz me on my notes one question at a time. Ask a question, wait for my answer, and tell me if I am right with a brief explanation under 60 words before asking the next question.",
+  "notes_label": "Photosynthesis notes",
+  "notes_text": "Photosynthesis turns light energy into chemical energy in plants. It occurs in chloroplasts using chlorophyll. The light-dependent reactions produce ATP and NADPH in the thylakoid membrane. The Calvin cycle uses these to fix carbon dioxide into glucose in the stroma. Oxygen is released as a byproduct from splitting water.",
+  "description": "Instead of getting a full list of quiz questions and answers at once, turn your AI into an interactive tutor. Use this prompt to practice active recall one question at a time.",
+  "tags": [
+    "studytips",
+    "aiforstudents",
+    "activerecall",
+    "examprep",
+    "studyhacks",
+    "promptengineering",
+    "studentlife",
+    "studywithme"
+  ],
+  "basic_answer": "Here is a practice quiz based on your notes. Try answering the questions first before scrolling down to check the answer key!\n\n---\n\n### **Photosynthesis Practice Quiz**\n\n#### **Part 1: Multiple Choice**\n1. **Where do the light-dependent reactions take place?**\n   a) Stroma  \n   b) Thylakoid membrane  \n   c) Outside the chloroplast  \n   d) Mitochondria  \n\n2. **What is released as a byproduct when water is split during photosynthesis?**\n   a) Carbon dioxide  \n   b) Glucose  \n   c) Oxygen  \n   d) ATP  \n\n3. **What is the main output produced when carbon dioxide is fixed in the Calvin cycle?**\n   a) Chlorophyll  \n   b) Water  \n   c) Oxygen  \n   d) Glucose  \n\n---\n\n#### **Part 2: Fill in the Blank**\n4. Photosynthesis converts ____________ energy into ____________ energy.\n5. The Calvin cycle takes place in the ____________ of the chloroplast.\n6. The light-dependent reactions produce two main energy molecules: ____________ and ____________.\n\n---\n\n#### **Part 3: True or False**\n7. **True or False:** The Calvin cycle produces ATP and NADPH.\n8. **True or False:** Chlorophyll is the pigment used in chloroplasts to carry out photosynthesis.\n\n---\n\n#### **Part 4: Short Answer**\n9. In 1–2 sentences, explain how the light-dependent reactions and the Calvin cycle work together to make glucose.\n\n---\n\n<br>\n<br>\n<br>\n\n---\n\n### **Answer Key**\n\n1. **b) Thylakoid membrane**\n2. **c) Oxygen**\n3. **d) Glucose**\n4. **Light** energy into **chemical** energy.\n5. **Stroma**\n6. **ATP** and **NADPH**\n7. **False** *(The light-dependent reactions produce ATP and NADPH; the Calvin cycle uses them.)*\n8. **True**\n9. **Sample Answer:** The light-dependent reactions create ATP and NADPH in the thylakoid membrane. The Calvin cycle then uses those molecules in the stroma to turn carbon dioxide into glucose.",
+  "better_answer": "Let's begin! \n\n**Question 1:** In which specific part of the chloroplast do the light-dependent reactions take place?",
+  "basic_say": "Most of us just ask AI for a whole practice quiz.",
+  "basic_result_say": "But seeing all the answers at once lets your brain cheat instead of working.",
+  "better_say": "Instead, tell AI to be your tutor and ask just one question at a time while waiting for your answer.",
+  "better_result_say": "This forces you to recall the info yourself before seeing if you got it right!",
+  "why": [
+    {
+      "text": "Forces **active recall**",
+      "say": "Struggling to remember details builds stronger long-term memory."
+    },
+    {
+      "text": "Prevents **accidental peeking**",
+      "say": "You won't accidentally spoil the answer key before trying your best."
+    }
+  ],
+  "save_say": "Save this prompt for tonight's study session and follow for more smart tips!"
+}
